@@ -1,0 +1,121 @@
+<div>
+  <div class="flex flex-col items-center">
+    <div class="text-center mt-10">
+      <h1 class="font-extrabold text-4xl">Add Product</h1>
+    </div>
+    <div class="w-8/12 flex flex-col rounded-lg shadow-xl items-center bg-white my-10">
+      <div class="m-5 text-center">
+        <form action="" [formGroup]="productForm" (ngSubmit)="onSubmit()">
+          <div>
+            <h1 class="font-bold text-md my-2">Product Name:</h1>
+            <input type="text" class="border rounded-md p-2" formControlName="productName" />
+            <div
+              *ngIf="
+                productForm.get('productName')?.touched && productForm.get('productName')?.errors
+              "
+              class="my-2"
+            >
+              <div *ngIf="productForm.get('productName')?.errors?.['required']">
+                <h1 class="text-sm text-red-500">This field is Mandotory</h1>
+              </div>
+              <div *ngIf="productForm.get('productName')?.errors?.['name']">
+                <h1 class="text-sm text-red-500">Invalid Name</h1>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-bold text-md my-2">Description:</h1>
+            <input type="text" class="border rounded-md p-2" formControlName="productDiscription" />
+            <div
+              *ngIf="
+                productForm.get('productDiscription')?.touched &&
+                productForm.get('productDiscription')?.errors
+              "
+              class="my-2"
+            >
+              <div *ngIf="productForm.get('productDiscription')?.errors?.['required']">
+                <h1 class="text-sm text-red-500">This field is Mandotory</h1>
+              </div>
+              <div *ngIf="productForm.get('productDiscription')?.errors?.['minlength']">
+                <h1 class="text-sm text-red-500">The Discription should be atleast 15 character</h1>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-bold text-md my-2">Category:</h1>
+            <input type="text" class="border rounded-md p-2" formControlName="productCategory" />
+            <div
+              *ngIf="
+                productForm.get('productCategory')?.touched &&
+                productForm.get('productCategory')?.errors
+              "
+              class="my-2"
+            >
+              <div *ngIf="productForm.get('productCategory')?.errors?.['required']">
+                <h1 class="text-sm text-red-500">This field is Mandotory</h1>
+              </div>
+              <div *ngIf="productForm.get('productCategory')?.errors?.['minlength']">
+                <h1 class="text-sm text-red-500">The Category Name should be atleast 3 characters</h1>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-bold text-md my-2">Condition:</h1>
+            <input type="text" class="border rounded-md p-2" formControlName="productCondition" />
+            <div
+              *ngIf="
+                productForm.get('productCondition')?.touched &&
+                productForm.get('productCondition')?.errors
+              "
+              class="my-2"
+            >
+              <div *ngIf="productForm.get('productCondition')?.errors?.['required']">
+                <h1 class="text-sm text-red-500">This field is Mandotory</h1>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-bold text-md my-2">Price/Day:</h1>
+            <input type="number" class="border rounded-md p-2" formControlName="productPrice" />
+            <div
+              *ngIf="
+                productForm.get('productPrice')?.touched && productForm.get('productPrice')?.errors
+              "
+              class="my-2"
+            >
+              <div *ngIf="productForm.get('productPrice')?.errors?.['required']">
+                <h1 class="text-sm text-red-500">This field is Mandotory</h1>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-bold text-md my-2">Location:</h1>
+            <input type="text" class="border rounded-md p-2" formControlName="location" />
+            <div
+              *ngIf="productForm.get('location')?.touched && productForm.get('location')?.errors"
+              class="my-2"
+            >
+              <div *ngIf="productForm.get('location')?.errors?.['required']">
+                <h1 class="text-sm text-red-500">This field is Mandotory</h1>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-between mt-5">
+            <button
+              class="bg-gray-500 text-white px-2 py-1 text-sm rounded-sm cursor-pointer hover:bg-gray-600"
+              (click)="onSubmit()"
+            >
+              submit
+            </button>
+            <button
+              class="bg-gray-500 text-white px-2 py-1 text-sm rounded-sm cursor-pointer hover:bg-gray-600"
+              (click)="onClear()"
+            >
+              clear
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

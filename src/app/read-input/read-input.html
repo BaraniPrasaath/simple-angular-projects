@@ -1,0 +1,49 @@
+<div class="flex flex-col justify-center items-center">
+  <div class="bg-red-500 p-8 mb-8">
+    <div class="text-center">
+      <h1 class="font-bold text-2xl">On Typing</h1>
+      <input
+        class="border rounded-lg p-2"
+        type="text"
+        placeholder="Name.."
+        (input)="onType($event)"
+      />
+      <h1>Name : {{ Name }}</h1>
+    </div>
+    <div class="text-center">
+      <h1 class="font-bold text-2xl">On Normal click</h1>
+      <input
+        class="border rounded-lg p-2"
+        type="text"
+        placeholder="Email.."
+        (input)="onChange($event)"
+      />
+      <button class="border rounded-lg p-2 m-2" (click)="onClickNormal()">click</button>
+      <h1>Email : {{ Email }}</h1>
+    </div>
+    <div class="text-center">
+      <h1 class="font-bold text-2xl">Using #ref click</h1>
+      <input #inputText class="border rounded-lg p-2" type="number" placeholder="Age.." />
+      <button class="border rounded-lg p-2 m-2" (click)="onClickDiff(+inputText.value)">
+        click
+      </button>
+      <h1>Age : {{ Age }}</h1>
+    </div>
+    <div class="text-center">
+      <h1 class="font-bold text-2xl">Using $event</h1>
+      <input
+        class="border rounded-lg p-2"
+        type="text"
+        placeholder="Salary.."
+        (input)="Salary = +$event.target.value"
+      />
+      <h1>Salary : {{ Salary | currency: 'INR' }}</h1>
+    </div>
+    <p>{{ name | uppercase }}</p>
+    <p>{{ name | lowercase }}</p>
+    <p>{{ name | titlecase }}</p>
+    <p>{{ today | date }}</p>
+    <p>{{ price | currency: 'INR' }}</p>
+    <p>{{ value | percent }}</p>
+  </div>
+</div>

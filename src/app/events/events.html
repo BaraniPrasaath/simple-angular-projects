@@ -1,0 +1,10 @@
+<div class="p-5 m-5">
+  <h1 class="font-bold">Hi this page works..!</h1>
+  <button class="border rounded-lg cursor-pointer" (click)="onClick()">click</button>
+  <input type="text" placeholder="type something" class="m-2 border rounded-lg" (input)="onTyping($event)">
+  <input type="text" placeholder="type something" class="m-2 border rounded-lg" (keyup)="onKeyEvent($event)">
+  <div class="p-2 m-2 bg-amber-300 w-50 rounded-lg" (mouseover)="onHover()" (mouseleave)="onLeave()">
+    <h1 class="text-center">hello</h1>
+  </div>
+  <input type="text" placeholder="type something" class="m-2 border rounded-lg" (focus)="onFocus()" (blur)="onBlur()">
+</div>

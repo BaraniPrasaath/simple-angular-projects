@@ -1,0 +1,16 @@
+<div class="flex text-black p-4 my-2 bg-white justify-between rounded-lg shadow-lg">
+  <div>
+    <h1 class="font-bold cursor-pointer" routerLink="/">logo</h1>
+  </div>
+
+  <div class="flex gap-2">
+    <div class="bg-gray-300 rounded-sm hover:bg-gray-200">
+      <p class="cursor-pointer px-2 py-1 text-sm" routerLink="/products">Products</p>
+    </div>
+    <div class="bg-gray-300 rounded-sm hover:bg-gray-200">
+      <p class="cursor-pointer px-2 py-1 text-sm" (click)="onClick()">
+        {{ isLogin ? 'LogOUT' : 'LogIN' }}
+      </p>
+    </div>
+  </div>
+</div>

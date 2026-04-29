@@ -1,0 +1,54 @@
+<div class="bg-[#e9e5debe] min-h-screen">
+  <div class="flex flex-col flex-wrap justify-center p-4">
+    <div class="flex justify-center gap-24 p-8">
+      <div class="flex justify-between gap-24">
+        <div class="flex justify-center mx-5 gap-10">
+          <div>
+            <button
+              class="rounded-sm bg-white text-black hover:bg-black hover:text-white cursor-pointer px-3 py-1 text-sm shadow-md"
+              (click)="getAll()"
+            >
+              get
+            </button>
+          </div>
+          <div>
+            <button
+              class="rounded-sm bg-white text-black hover:bg-black hover:text-white cursor-pointer px-3 py-1 text-sm shadow-md"
+              (click)="remove()"
+            >
+              remove
+            </button>
+          </div>
+          <div>
+            <button
+              class="rounded-sm bg-white text-black hover:bg-black hover:text-white cursor-pointer px-3 py-1 text-sm shadow-md"
+              (click)="clear()"
+            >
+              clear
+            </button>
+          </div>
+        </div>
+        <div>
+          <button
+            class="rounded-sm bg-white text-black hover:bg-black hover:text-white cursor-pointer px-3 py-1 text-sm shadow-md"
+            routerLink="/products/add"
+          >
+            + Add
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="flex flex-wrap justify-center"> -->
+    <div *ngIf="products().length; else noProducts" class="flex flex-wrap justify-center">
+      <div *ngFor="let product of products()" class="my-4 mx-6 w-2.5/12">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+    <div>
+      <ng-template #noProducts class="text-center">
+        <h1>No Products are Found here....!</h1>
+      </ng-template>
+    </div>
+    <!-- </div> -->
+  </div>
+</div>

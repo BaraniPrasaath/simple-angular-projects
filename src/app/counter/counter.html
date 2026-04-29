@@ -1,0 +1,15 @@
+<div class="flex flex-wrap h-screen w-screen justify-center">
+  <div class="bg-amber-400 mt-20 rounded-lg w-6/12 h-6/12">
+    <div class="text-center">
+      <h1 class="font-bold text-5xl mt-4">Counter App</h1>
+    </div>
+    <div class="text-center mt-2">
+        <h1 class="text-8xl font-bold">{{count()}}</h1>
+    </div>
+    <div class="flex justify-around mt-8">
+        <button class="text-4xl font-bold border rounded-sm px-4 cursor-pointer" (click)="onClick('add')">+</button>
+        <button class="text-4xl font-bold border rounded-sm px-4 cursor-pointer" (click)="onClick('sub')">-</button>
+        <button class="text-4xl font-bold border rounded-sm py-2 px-4 cursor-pointer" (click)="onClick('reset')">Reset</button>
+    </div>
+  </div>
+</div>
